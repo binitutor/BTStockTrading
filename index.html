@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BTStockTrade - Professional Stock Trading Platform">
+    <title>BTStockTrade - Home</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BTStockTrade</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trading.html">Trade</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market.html">Market</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="banking.html">Banking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="education.html">Learn</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-success-custom ms-2">Sign In</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Stock Ticker -->
+    <div class="ticker-container">
+        <div class="ticker-wrap"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Trade Smarter, Invest Better</h1>
+            <p class="lead">Your trusted platform for seamless stock trading with real-time market insights</p>
+            <div class="mt-4">
+                <button class="btn btn-success-custom btn-lg me-3">Get Started</button>
+                <button class="btn btn-danger-custom btn-lg">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose BTStockTrade?</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body">
+                            <div class="feature-icon">📊</div>
+                            <h4>Real-Time Data</h4>
+                            <p class="text-muted-custom">Access live market data and execute trades instantly with our advanced platform</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body">
+                            <div class="feature-icon">🔒</div>
+                            <h4>Secure Trading</h4>
+                            <p class="text-muted-custom">Bank-level security with encrypted transactions and two-factor authentication</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body">
+                            <div class="feature-icon">📱</div>
+                            <h4>Mobile Friendly</h4>
+                            <p class="text-muted-custom">Trade on the go with our responsive design optimized for all devices</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body">
+                            <div class="feature-icon">📈</div>
+                            <h4>Advanced Analytics</h4>
+                            <p class="text-muted-custom">Make informed decisions with comprehensive charts and market analysis tools</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body">
+                            <div class="feature-icon">🎓</div>
+                            <h4>Educational Resources</h4>
+                            <p class="text-muted-custom">Learn trading strategies with our extensive library of tutorials and guides</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body">
+                            <div class="feature-icon">💰</div>
+                            <h4>Low Fees</h4>
+                            <p class="text-muted-custom">Competitive pricing with transparent fee structure and no hidden costs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Overview Section -->
+    <section class="section-padding bg-dark-custom">
+        <div class="container">
+            <h2 class="text-center mb-5">Market Overview</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Top Gainers</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Symbol</th>
+                                            <th>Price</th>
+                                            <th>Change</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>NVDA</strong></td>
+                                            <td>$725.40</td>
+                                            <td class="price-up">+5.2%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>META</strong></td>
+                                            <td>$485.30</td>
+                                            <td class="price-up">+4.8%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>MSFT</strong></td>
+                                            <td>$412.80</td>
+                                            <td class="price-up">+3.1%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>AAPL</strong></td>
+                                            <td>$178.50</td>
+                                            <td class="price-up">+2.5%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Top Losers</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Symbol</th>
+                                            <th>Price</th>
+                                            <th>Change</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>TSLA</strong></td>
+                                            <td>$235.60</td>
+                                            <td class="price-down">-4.3%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>AMZN</strong></td>
+                                            <td>$178.20</td>
+                                            <td class="price-down">-2.7%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>GOOGL</strong></td>
+                                            <td>$142.30</td>
+                                            <td class="price-down">-1.9%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>NFLX</strong></td>
+                                            <td>$618.90</td>
+                                            <td class="price-down">-1.2%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding">
+        <div class="container text-center">
+            <h2 class="mb-4">Ready to Start Trading?</h2>
+            <p class="lead text-muted-custom mb-4">Join thousands of traders who trust BTStockTrade for their investment needs</p>
+            <button class="btn btn-success-custom btn-lg">Open Free Account</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>BTStockTrade</h5>
+                    <p class="text-muted-custom">Professional stock trading platform with advanced tools and real-time market data.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="trading.html">Trade</a></li>
+                        <li><a href="market.html">Market</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="banking.html">Banking</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3" style="border-color: var(--border-color);">
+            <div class="text-center text-muted-custom">
+                <p>&copy; 2026 BTStockTrade. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
