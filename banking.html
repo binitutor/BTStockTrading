@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BTStockTrade - Banking & Fund Transfer">
+    <title>Banking - BTStockTrade</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BTStockTrade</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trading.html">Trade</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market.html">Market</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="banking.html">Banking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="education.html">Learn</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="navbar-text text-white ms-2">👤 John Doe</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Stock Ticker -->
+    <div class="ticker-container">
+        <div class="ticker-wrap"></div>
+    </div>
+
+    <!-- Banking Content -->
+    <div class="container mt-4 mb-5">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2>Banking & Fund Transfer</h2>
+                <p class="text-muted-custom">Manage your account funding and withdrawals securely</p>
+            </div>
+        </div>
+
+        <!-- Account Balance -->
+        <div class="row mb-4">
+            <div class="col-md-4 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Available Cash</p>
+                    <h3>$45,230.50</h3>
+                    <small class="text-muted-custom">Withdrawable amount</small>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Buying Power</p>
+                    <h3>$45,230.50</h3>
+                    <small class="text-muted-custom">Available to trade</small>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Pending Transfers</p>
+                    <h3>$0.00</h3>
+                    <small class="text-muted-custom">In progress</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Fund Transfer Forms -->
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <ul class="nav nav-pills card-header-pills" role="tablist">
+                            <li class="nav-item flex-fill">
+                                <button class="nav-link active w-100" id="deposit-tab" data-bs-toggle="pill" data-bs-target="#deposit" type="button">
+                                    Deposit
+                                </button>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <button class="nav-link w-100" id="withdraw-tab" data-bs-toggle="pill" data-bs-target="#withdraw" type="button">
+                                    Withdraw
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <!-- Deposit Form -->
+                            <div class="tab-pane fade show active" id="deposit">
+                                <h5 class="mb-4">Deposit Funds</h5>
+                                <form id="depositForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Transfer Method</label>
+                                        <select class="form-select" id="depositMethod">
+                                            <option value="bank">Bank Transfer (ACH)</option>
+                                            <option value="wire">Wire Transfer</option>
+                                            <option value="card">Debit Card</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Bank Account</label>
+                                        <select class="form-select" id="depositBank">
+                                            <option value="">Select bank account</option>
+                                            <option value="bank1">Chase Bank ****1234</option>
+                                            <option value="bank2">Bank of America ****5678</option>
+                                            <option value="bank3">Wells Fargo ****9012</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Amount (USD)</label>
+                                        <input type="number" class="form-control" id="depositAmount" placeholder="0.00" min="1" step="0.01" required>
+                                        <small class="text-muted-custom">Minimum deposit: $1.00</small>
+                                    </div>
+
+                                    <div class="alert bg-dark-custom border-custom mb-3">
+                                        <small class="text-muted-custom">
+                                            <strong>Processing Time:</strong><br>
+                                            • Bank Transfer: 1-3 business days<br>
+                                            • Wire Transfer: Same day<br>
+                                            • Debit Card: Instant
+                                        </small>
+                                    </div>
+
+                                    <button type="button" class="btn btn-success-custom w-100" onclick="processDeposit()">
+                                        🔒 Deposit Funds
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Withdraw Form -->
+                            <div class="tab-pane fade" id="withdraw">
+                                <h5 class="mb-4">Withdraw Funds</h5>
+                                <form id="withdrawForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Transfer Method</label>
+                                        <select class="form-select" id="withdrawMethod">
+                                            <option value="bank">Bank Transfer (ACH)</option>
+                                            <option value="wire">Wire Transfer</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Bank Account</label>
+                                        <select class="form-select" id="withdrawBank">
+                                            <option value="">Select bank account</option>
+                                            <option value="bank1">Chase Bank ****1234</option>
+                                            <option value="bank2">Bank of America ****5678</option>
+                                            <option value="bank3">Wells Fargo ****9012</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Amount (USD)</label>
+                                        <input type="number" class="form-control" id="withdrawAmount" placeholder="0.00" min="1" step="0.01" required>
+                                        <small class="text-muted-custom">Available to withdraw: $45,230.50</small>
+                                    </div>
+
+                                    <div class="alert bg-dark-custom border-custom mb-3">
+                                        <small class="text-muted-custom">
+                                            <strong>Processing Time:</strong><br>
+                                            • Bank Transfer: 3-5 business days<br>
+                                            • Wire Transfer: 1-2 business days
+                                        </small>
+                                    </div>
+
+                                    <button type="button" class="btn btn-danger-custom w-100" onclick="processWithdrawal()">
+                                        🔒 Withdraw Funds
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Info -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">🔒 Security & Protection</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">✓ Bank-level 256-bit SSL encryption</li>
+                            <li class="mb-2">✓ Two-factor authentication required</li>
+                            <li class="mb-2">✓ SIPC protected up to $500,000</li>
+                            <li class="mb-2">✓ Secure ACH and wire transfers</li>
+                            <li class="mb-0">✓ Your data is never stored or shared</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linked Bank Accounts & Transaction History -->
+            <div class="col-lg-6 mb-4">
+                <!-- Linked Bank Accounts -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Linked Bank Accounts</h5>
+                        <button class="btn btn-success-custom btn-sm" onclick="addBankAccount()">+ Add Bank</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Chase Bank</h6>
+                                        <small class="text-muted-custom">Checking ****1234</small>
+                                    </div>
+                                    <div>
+                                        <span class="badge-success-custom me-2">Primary</span>
+                                        <button class="btn btn-danger-custom btn-sm" onclick="removeBankAccount('bank1')">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Bank of America</h6>
+                                        <small class="text-muted-custom">Savings ****5678</small>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-success-custom btn-sm me-2" onclick="setPrimaryBank('bank2')">Set Primary</button>
+                                        <button class="btn btn-danger-custom btn-sm" onclick="removeBankAccount('bank2')">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Wells Fargo</h6>
+                                        <small class="text-muted-custom">Checking ****9012</small>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-success-custom btn-sm me-2" onclick="setPrimaryBank('bank3')">Set Primary</button>
+                                        <button class="btn btn-danger-custom btn-sm" onclick="removeBankAccount('bank3')">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Recent Transactions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong class="price-up">DEPOSIT</strong>
+                                        <br><small class="text-muted-custom">Chase Bank ****1234</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="price-up">+$5,000.00</div>
+                                        <small class="text-muted-custom">Feb 1, 2026</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong class="price-down">WITHDRAWAL</strong>
+                                        <br><small class="text-muted-custom">Bank of America ****5678</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="price-down">-$2,000.00</div>
+                                        <small class="text-muted-custom">Jan 28, 2026</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong class="price-up">DEPOSIT</strong>
+                                        <br><small class="text-muted-custom">Wells Fargo ****9012</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="price-up">+$10,000.00</div>
+                                        <small class="text-muted-custom">Jan 25, 2026</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong class="price-up">DEPOSIT</strong>
+                                        <br><small class="text-muted-custom">Chase Bank ****1234</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="price-up">+$3,500.00</div>
+                                        <small class="text-muted-custom">Jan 20, 2026</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong class="price-down">WITHDRAWAL</strong>
+                                        <br><small class="text-muted-custom">Chase Bank ****1234</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="price-down">-$1,500.00</div>
+                                        <small class="text-muted-custom">Jan 15, 2026</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <a href="#" class="btn btn-success-custom btn-sm">View All Transactions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Frequently Asked Questions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="accordion accordion-flush" id="faqAccordion">
+                            <div class="accordion-item bg-card-custom border-custom">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-card-custom text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        How long do deposits take?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        ACH transfers typically take 1-3 business days, wire transfers are processed same day, and debit card deposits are instant.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item bg-card-custom border-custom">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-card-custom text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        Are there any fees?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        ACH transfers are free. Wire transfers may have fees depending on your bank. Debit card deposits may have a small processing fee.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item bg-card-custom border-custom">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-card-custom text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        Is my money safe?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes! Your account is protected by SIPC up to $500,000. We use bank-level encryption and security measures to protect your information and funds.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item bg-card-custom border-custom">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-card-custom text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        Can I cancel a transfer?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        You may be able to cancel a pending transfer before it's processed. Contact support immediately if you need to cancel a transfer.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>BTStockTrade</h5>
+                    <p class="text-muted-custom">Professional stock trading platform with advanced tools and real-time market data.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="trading.html">Trade</a></li>
+                        <li><a href="market.html">Market</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="banking.html">Banking</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3" style="border-color: var(--border-color);">
+            <div class="text-center text-muted-custom">
+                <p>&copy; 2026 BTStockTrade. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    
+    <!-- Banking Specific JS -->
+    <script>
+        // Process Deposit
+        function processDeposit() {
+            const amount = document.getElementById('depositAmount').value;
+            const bank = document.getElementById('depositBank').value;
+            const method = document.getElementById('depositMethod').value;
+
+            if (!amount || !bank) {
+                BTStock.showErrorAlert('Please fill in all required fields');
+                return;
+            }
+
+            BTStock.showConfirmDialog(
+                'Confirm Deposit',
+                `Deposit ${BTStock.formatCurrency(amount)} via ${method}?`,
+                function() {
+                    BTStock.showSuccessAlert(`Deposit of ${BTStock.formatCurrency(amount)} has been initiated. Funds will be available according to the processing time.`);
+                    document.getElementById('depositForm').reset();
+                }
+            );
+        }
+
+        // Process Withdrawal
+        function processWithdrawal() {
+            const amount = document.getElementById('withdrawAmount').value;
+            const bank = document.getElementById('withdrawBank').value;
+            const method = document.getElementById('withdrawMethod').value;
+
+            if (!amount || !bank) {
+                BTStock.showErrorAlert('Please fill in all required fields');
+                return;
+            }
+
+            if (parseFloat(amount) > 45230.50) {
+                BTStock.showErrorAlert('Insufficient funds available for withdrawal');
+                return;
+            }
+
+            BTStock.showConfirmDialog(
+                'Confirm Withdrawal',
+                `Withdraw ${BTStock.formatCurrency(amount)} via ${method}?`,
+                function() {
+                    BTStock.showSuccessAlert(`Withdrawal of ${BTStock.formatCurrency(amount)} has been initiated. Funds will arrive according to the processing time.`);
+                    document.getElementById('withdrawForm').reset();
+                }
+            );
+        }
+
+        // Add Bank Account
+        function addBankAccount() {
+            Swal.fire({
+                title: 'Add Bank Account',
+                html: `
+                    <div class="text-start">
+                        <div class="mb-3">
+                            <label class="form-label">Bank Name</label>
+                            <input type="text" class="form-control" id="bankName" placeholder="Enter bank name">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Account Type</label>
+                            <select class="form-select" id="accountType">
+                                <option value="checking">Checking</option>
+                                <option value="savings">Savings</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Routing Number</label>
+                            <input type="text" class="form-control" id="routingNumber" placeholder="9 digits">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Account Number</label>
+                            <input type="text" class="form-control" id="accountNumber" placeholder="Account number">
+                        </div>
+                    </div>
+                `,
+                background: '#42445B',
+                color: '#FFFFFF',
+                showCancelButton: true,
+                confirmButtonColor: '#5CB07D',
+                cancelButtonColor: '#717178',
+                confirmButtonText: 'Add Bank Account',
+                preConfirm: () => {
+                    const bankName = document.getElementById('bankName').value;
+                    const routingNumber = document.getElementById('routingNumber').value;
+                    const accountNumber = document.getElementById('accountNumber').value;
+                    
+                    if (!bankName || !routingNumber || !accountNumber) {
+                        Swal.showValidationMessage('Please fill in all fields');
+                        return false;
+                    }
+                    return { bankName, routingNumber, accountNumber };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    BTStock.showSuccessAlert('Bank account has been added successfully and will be verified within 1-2 business days.');
+                }
+            });
+        }
+
+        // Remove Bank Account
+        function removeBankAccount(bankId) {
+            BTStock.showConfirmDialog(
+                'Remove Bank Account',
+                'Are you sure you want to remove this bank account?',
+                function() {
+                    BTStock.showSuccessAlert('Bank account has been removed successfully.');
+                }
+            );
+        }
+
+        // Set Primary Bank
+        function setPrimaryBank(bankId) {
+            BTStock.showSuccessAlert('Primary bank account has been updated.');
+        }
+    </script>
+</body>
+</html>

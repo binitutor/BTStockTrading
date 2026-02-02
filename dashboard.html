@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BTStockTrade - Account Dashboard">
+    <title>Dashboard - BTStockTrade</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BTStockTrade</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trading.html">Trade</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market.html">Market</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="banking.html">Banking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="education.html">Learn</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="navbar-text text-white ms-2">👤 John Doe</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Stock Ticker -->
+    <div class="ticker-container">
+        <div class="ticker-wrap"></div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="container mt-4 mb-5">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2>Welcome Back, John!</h2>
+                <p class="text-muted-custom">Here's your trading overview for today</p>
+            </div>
+        </div>
+
+        <!-- Account Stats -->
+        <div class="row mb-4">
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Portfolio Value</p>
+                    <h3>$124,567.89</h3>
+                    <small class="price-up">+$2,345.67 (1.92%)</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Buying Power</p>
+                    <h3>$45,230.50</h3>
+                    <small class="text-muted-custom">Available to trade</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Today's P&L</p>
+                    <h3>+$1,234.56</h3>
+                    <small class="price-up">+0.99%</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Total Positions</p>
+                    <h3>12</h3>
+                    <small class="text-muted-custom">Active holdings</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Performance Chart -->
+        <div class="row mb-4">
+            <div class="col-md-8 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Portfolio Performance</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="portfolioChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Asset Allocation</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="allocationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Positions -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Your Positions</h5>
+                        <a href="portfolio.html" class="btn btn-success-custom btn-sm">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Symbol</th>
+                                        <th>Shares</th>
+                                        <th>Avg. Cost</th>
+                                        <th>Current Price</th>
+                                        <th>Market Value</th>
+                                        <th>P&L</th>
+                                        <th>% Change</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>AAPL</strong><br><small class="text-muted-custom">Apple Inc.</small></td>
+                                        <td>50</td>
+                                        <td>$165.20</td>
+                                        <td>$178.50</td>
+                                        <td>$8,925.00</td>
+                                        <td class="price-up">+$665.00</td>
+                                        <td class="price-up">+8.05%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>MSFT</strong><br><small class="text-muted-custom">Microsoft</small></td>
+                                        <td>25</td>
+                                        <td>$385.60</td>
+                                        <td>$412.80</td>
+                                        <td>$10,320.00</td>
+                                        <td class="price-up">+$680.00</td>
+                                        <td class="price-up">+7.05%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>TSLA</strong><br><small class="text-muted-custom">Tesla Inc.</small></td>
+                                        <td>30</td>
+                                        <td>$248.90</td>
+                                        <td>$235.60</td>
+                                        <td>$7,068.00</td>
+                                        <td class="price-down">-$399.00</td>
+                                        <td class="price-down">-5.34%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>NVDA</strong><br><small class="text-muted-custom">NVIDIA</small></td>
+                                        <td>15</td>
+                                        <td>$690.50</td>
+                                        <td>$725.40</td>
+                                        <td>$10,881.00</td>
+                                        <td class="price-up">+$523.50</td>
+                                        <td class="price-up">+5.05%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>GOOGL</strong><br><small class="text-muted-custom">Alphabet</small></td>
+                                        <td>40</td>
+                                        <td>$138.25</td>
+                                        <td>$142.30</td>
+                                        <td>$5,692.00</td>
+                                        <td class="price-up">+$162.00</td>
+                                        <td class="price-up">+2.93%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Recent Transactions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong class="price-up">BUY</strong> <span class="ms-2">AAPL</span>
+                                        <br><small class="text-muted-custom">10 shares @ $178.50</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div>$1,785.00</div>
+                                        <small class="text-muted-custom">2 hours ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong class="price-down">SELL</strong> <span class="ms-2">AMZN</span>
+                                        <br><small class="text-muted-custom">5 shares @ $178.20</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div>$891.00</div>
+                                        <small class="text-muted-custom">5 hours ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item bg-card-custom border-custom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong class="price-up">BUY</strong> <span class="ms-2">NVDA</span>
+                                        <br><small class="text-muted-custom">5 shares @ $725.40</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div>$3,627.00</div>
+                                        <small class="text-muted-custom">Yesterday</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-3">
+                            <a href="trading.html" class="btn btn-success-custom btn-lg">
+                                <span class="me-2">📈</span> Place New Trade
+                            </a>
+                            <a href="banking.html" class="btn btn-success-custom btn-lg">
+                                <span class="me-2">💰</span> Deposit Funds
+                            </a>
+                            <a href="market.html" class="btn btn-success-custom btn-lg">
+                                <span class="me-2">🔍</span> Research Stocks
+                            </a>
+                            <a href="portfolio.html" class="btn btn-success-custom btn-lg">
+                                <span class="me-2">📊</span> View Full Portfolio
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market News -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Market News & Updates</h5>
+                        <a href="news.html" class="btn btn-success-custom btn-sm">View All News</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="news-item">
+                            <h5>Tech Stocks Rally on Positive Earnings Reports</h5>
+                            <div class="news-meta">MarketWatch • 1 hour ago</div>
+                            <p>Major technology companies posted strong quarterly earnings, driving significant gains across the sector...</p>
+                        </div>
+                        <div class="news-item">
+                            <h5>Federal Reserve Signals Potential Rate Cut</h5>
+                            <div class="news-meta">Bloomberg • 3 hours ago</div>
+                            <p>Fed officials hint at possible monetary policy adjustments in response to economic indicators...</p>
+                        </div>
+                        <div class="news-item">
+                            <h5>AI Revolution Drives NVDA to New Heights</h5>
+                            <div class="news-meta">CNBC • 5 hours ago</div>
+                            <p>NVIDIA continues its impressive run as AI demand fuels unprecedented growth in chip sales...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>BTStockTrade</h5>
+                    <p class="text-muted-custom">Professional stock trading platform with advanced tools and real-time market data.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="trading.html">Trade</a></li>
+                        <li><a href="market.html">Market</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="banking.html">Banking</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3" style="border-color: var(--border-color);">
+            <div class="text-center text-muted-custom">
+                <p>&copy; 2026 BTStockTrade. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    
+    <!-- Dashboard Specific JS -->
+    <script>
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Portfolio Performance Chart
+            BTStock.createLineChart('portfolioChart', 'Portfolio Value', '#5CB07D');
+            
+            // Asset Allocation Chart
+            BTStock.createPieChart('allocationChart', 
+                ['Stocks', 'ETFs', 'Crypto', 'Bonds', 'Cash'],
+                [45, 25, 15, 10, 5]
+            );
+        });
+    </script>
+</body>
+</html>

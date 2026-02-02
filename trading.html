@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BTStockTrade - Trading & Order Execution">
+    <title>Trading - BTStockTrade</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BTStockTrade</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trading.html">Trade</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market.html">Market</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="banking.html">Banking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="education.html">Learn</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="navbar-text text-white ms-2">👤 John Doe</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Stock Ticker -->
+    <div class="ticker-container">
+        <div class="ticker-wrap"></div>
+    </div>
+
+    <!-- Trading Content -->
+    <div class="container mt-4 mb-5">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2>Trading Center</h2>
+                <p class="text-muted-custom">Execute trades and monitor real-time stock performance</p>
+            </div>
+        </div>
+
+        <!-- Account Info Bar -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="text-muted-custom">Buying Power</h6>
+                        <h4 class="mb-0">$45,230.50</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="text-muted-custom">Portfolio Value</h6>
+                        <h4 class="mb-0">$124,567.89</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="text-muted-custom">Today's P&L</h6>
+                        <h4 class="mb-0 price-up">+$1,234.56</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Stock Chart & Info -->
+            <div class="col-lg-8 mb-4">
+                <!-- Stock Search -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <input type="text" id="stockSearch" class="form-control" placeholder="Search stocks by symbol or name (e.g., AAPL, Apple)">
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-success-custom w-100" onclick="searchStock()">Search Stock</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stock Details Card -->
+                <div class="card mb-4" id="stockDetailsCard" style="display: none;">
+                    <div class="card-header">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h4 class="mb-0" id="stockSymbol">AAPL</h4>
+                                <small class="text-muted-custom" id="stockName">Apple Inc.</small>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <h3 class="mb-0" id="stockPrice">$178.50</h3>
+                                <span id="stockChange" class="price-up">+$2.50 (+1.42%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="stockChart"></canvas>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-6 col-md-3 mb-2">
+                                <small class="text-muted-custom">Open</small>
+                                <div><strong>$176.80</strong></div>
+                            </div>
+                            <div class="col-6 col-md-3 mb-2">
+                                <small class="text-muted-custom">High</small>
+                                <div><strong>$179.20</strong></div>
+                            </div>
+                            <div class="col-6 col-md-3 mb-2">
+                                <small class="text-muted-custom">Low</small>
+                                <div><strong>$176.50</strong></div>
+                            </div>
+                            <div class="col-6 col-md-3 mb-2">
+                                <small class="text-muted-custom">Volume</small>
+                                <div><strong>52.4M</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company Info -->
+                <div class="card" id="companyInfoCard" style="display: none;">
+                    <div class="card-header">
+                        <h5 class="mb-0">Company Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <small class="text-muted-custom">Market Cap</small>
+                                <div><strong>$2.87T</strong></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <small class="text-muted-custom">P/E Ratio</small>
+                                <div><strong>29.5</strong></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <small class="text-muted-custom">52-Week High</small>
+                                <div><strong>$199.62</strong></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <small class="text-muted-custom">52-Week Low</small>
+                                <div><strong>$164.08</strong></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <small class="text-muted-custom">Dividend Yield</small>
+                                <div><strong>0.52%</strong></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <small class="text-muted-custom">Avg Volume</small>
+                                <div><strong>58.2M</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Entry Panel -->
+            <div class="col-lg-4 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Place Order</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="orderForm">
+                            <!-- Order Type Tabs -->
+                            <ul class="nav nav-pills mb-3" role="tablist">
+                                <li class="nav-item flex-fill">
+                                    <button class="nav-link active w-100" id="buy-tab" data-bs-toggle="pill" data-bs-target="#buy" type="button">
+                                        Buy
+                                    </button>
+                                </li>
+                                <li class="nav-item flex-fill">
+                                    <button class="nav-link w-100" id="sell-tab" data-bs-toggle="pill" data-bs-target="#sell" type="button">
+                                        Sell
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="buy">
+                                    <!-- Buy Form -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Symbol</label>
+                                        <input type="text" class="form-control" id="buySymbol" placeholder="AAPL" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Order Type</label>
+                                        <select class="form-select" id="buyOrderType">
+                                            <option value="market">Market Order</option>
+                                            <option value="limit">Limit Order</option>
+                                            <option value="stop">Stop Order</option>
+                                            <option value="stop-limit">Stop-Limit Order</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3" id="buyLimitPriceDiv" style="display: none;">
+                                        <label class="form-label">Limit Price</label>
+                                        <input type="number" class="form-control" id="buyLimitPrice" step="0.01" placeholder="0.00">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Quantity (Shares)</label>
+                                        <input type="number" class="form-control" id="buyQuantity" min="1" value="1" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Time in Force</label>
+                                        <select class="form-select" id="buyTimeInForce">
+                                            <option value="day">Day</option>
+                                            <option value="gtc">Good Till Cancelled</option>
+                                            <option value="ioc">Immediate or Cancel</option>
+                                            <option value="fok">Fill or Kill</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="alert bg-dark-custom border-custom mb-3">
+                                        <small class="text-muted-custom">Estimated Cost</small>
+                                        <h5 class="mb-0" id="estimatedBuyCost">$0.00</h5>
+                                    </div>
+
+                                    <button type="button" class="btn btn-success-custom w-100" onclick="executeBuyOrder()">
+                                        Place Buy Order
+                                    </button>
+                                </div>
+
+                                <div class="tab-pane fade" id="sell">
+                                    <!-- Sell Form -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Symbol</label>
+                                        <select class="form-select" id="sellSymbol">
+                                            <option value="">Select from holdings</option>
+                                            <option value="AAPL">AAPL - 50 shares</option>
+                                            <option value="MSFT">MSFT - 25 shares</option>
+                                            <option value="TSLA">TSLA - 30 shares</option>
+                                            <option value="NVDA">NVDA - 15 shares</option>
+                                            <option value="GOOGL">GOOGL - 40 shares</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Order Type</label>
+                                        <select class="form-select" id="sellOrderType">
+                                            <option value="market">Market Order</option>
+                                            <option value="limit">Limit Order</option>
+                                            <option value="stop">Stop Order</option>
+                                            <option value="stop-limit">Stop-Limit Order</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3" id="sellLimitPriceDiv" style="display: none;">
+                                        <label class="form-label">Limit Price</label>
+                                        <input type="number" class="form-control" id="sellLimitPrice" step="0.01" placeholder="0.00">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Quantity (Shares)</label>
+                                        <input type="number" class="form-control" id="sellQuantity" min="1" value="1" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Time in Force</label>
+                                        <select class="form-select" id="sellTimeInForce">
+                                            <option value="day">Day</option>
+                                            <option value="gtc">Good Till Cancelled</option>
+                                            <option value="ioc">Immediate or Cancel</option>
+                                            <option value="fok">Fill or Kill</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="alert bg-dark-custom border-custom mb-3">
+                                        <small class="text-muted-custom">Estimated Proceeds</small>
+                                        <h5 class="mb-0" id="estimatedSellProceeds">$0.00</h5>
+                                    </div>
+
+                                    <button type="button" class="btn btn-danger-custom w-100" onclick="executeSellOrder()">
+                                        Place Sell Order
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Trading Stats Today</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <small class="text-muted-custom">Total Trades</small>
+                            <h5>7</h5>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted-custom">Total Volume</small>
+                            <h5>$12,450.00</h5>
+                        </div>
+                        <div class="mb-0">
+                            <small class="text-muted-custom">Win Rate</small>
+                            <h5 class="price-up">71.4%</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Orders -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Open Orders</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Symbol</th>
+                                        <th>Type</th>
+                                        <th>Side</th>
+                                        <th>Quantity</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>10:45 AM</td>
+                                        <td><strong>AAPL</strong></td>
+                                        <td>Limit</td>
+                                        <td><span class="badge-success-custom">BUY</span></td>
+                                        <td>10</td>
+                                        <td>$177.00</td>
+                                        <td><span class="text-warning">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="cancelOrder('ORD001')">Cancel</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>09:30 AM</td>
+                                        <td><strong>TSLA</strong></td>
+                                        <td>Stop</td>
+                                        <td><span class="badge-danger-custom">SELL</span></td>
+                                        <td>5</td>
+                                        <td>$240.00</td>
+                                        <td><span class="text-warning">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="cancelOrder('ORD002')">Cancel</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>BTStockTrade</h5>
+                    <p class="text-muted-custom">Professional stock trading platform with advanced tools and real-time market data.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="trading.html">Trade</a></li>
+                        <li><a href="market.html">Market</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="banking.html">Banking</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3" style="border-color: var(--border-color);">
+            <div class="text-center text-muted-custom">
+                <p>&copy; 2026 BTStockTrade. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    
+    <!-- Trading Specific JS -->
+    <script>
+        let stockChart = null;
+
+        // Search for a stock
+        function searchStock() {
+            const searchTerm = document.getElementById('stockSearch').value.trim().toUpperCase();
+            if (!searchTerm) {
+                BTStock.showErrorAlert('Please enter a stock symbol or name');
+                return;
+            }
+
+            // Show stock details
+            document.getElementById('stockDetailsCard').style.display = 'block';
+            document.getElementById('companyInfoCard').style.display = 'block';
+            document.getElementById('stockSymbol').textContent = searchTerm;
+            document.getElementById('buySymbol').value = searchTerm;
+
+            // Create or update chart
+            if (stockChart) {
+                stockChart.destroy();
+            }
+            
+            const ctx = document.getElementById('stockChart');
+            const chartData = BTStock.generateChartData(30);
+            
+            stockChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: chartData.labels,
+                    datasets: [{
+                        label: searchTerm,
+                        data: chartData.data,
+                        borderColor: '#5CB07D',
+                        backgroundColor: '#5CB07D33',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                color: '#B0B0B0',
+                                callback: function(value) {
+                                    return '$' + value;
+                                }
+                            },
+                            grid: {
+                                color: '#2A2C38'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#B0B0B0'
+                            },
+                            grid: {
+                                color: '#2A2C38'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Execute Buy Order
+        function executeBuyOrder() {
+            const symbol = document.getElementById('buySymbol').value.trim();
+            const quantity = document.getElementById('buyQuantity').value;
+            const orderType = document.getElementById('buyOrderType').value;
+
+            if (!symbol || !quantity) {
+                BTStock.showErrorAlert('Please fill in all required fields');
+                return;
+            }
+
+            BTStock.showConfirmDialog(
+                'Confirm Buy Order',
+                `Place a ${orderType} buy order for ${quantity} shares of ${symbol}?`,
+                function() {
+                    BTStock.showSuccessAlert(`Buy order for ${quantity} shares of ${symbol} has been placed successfully!`);
+                    document.getElementById('orderForm').reset();
+                }
+            );
+        }
+
+        // Execute Sell Order
+        function executeSellOrder() {
+            const symbol = document.getElementById('sellSymbol').value;
+            const quantity = document.getElementById('sellQuantity').value;
+            const orderType = document.getElementById('sellOrderType').value;
+
+            if (!symbol || !quantity) {
+                BTStock.showErrorAlert('Please fill in all required fields');
+                return;
+            }
+
+            BTStock.showConfirmDialog(
+                'Confirm Sell Order',
+                `Place a ${orderType} sell order for ${quantity} shares of ${symbol}?`,
+                function() {
+                    BTStock.showSuccessAlert(`Sell order for ${quantity} shares of ${symbol} has been placed successfully!`);
+                    document.getElementById('orderForm').reset();
+                }
+            );
+        }
+
+        // Cancel Order
+        function cancelOrder(orderId) {
+            BTStock.showConfirmDialog(
+                'Cancel Order',
+                'Are you sure you want to cancel this order?',
+                function() {
+                    BTStock.showSuccessAlert('Order has been cancelled successfully!');
+                }
+            );
+        }
+
+        // Show/hide limit price field based on order type
+        document.getElementById('buyOrderType').addEventListener('change', function() {
+            const limitDiv = document.getElementById('buyLimitPriceDiv');
+            limitDiv.style.display = (this.value === 'limit' || this.value === 'stop-limit') ? 'block' : 'none';
+        });
+
+        document.getElementById('sellOrderType').addEventListener('change', function() {
+            const limitDiv = document.getElementById('sellLimitPriceDiv');
+            limitDiv.style.display = (this.value === 'limit' || this.value === 'stop-limit') ? 'block' : 'none';
+        });
+
+        // Update estimated costs
+        document.getElementById('buyQuantity').addEventListener('input', function() {
+            const price = 178.50; // Mock price
+            const quantity = this.value || 0;
+            document.getElementById('estimatedBuyCost').textContent = BTStock.formatCurrency(price * quantity);
+        });
+
+        document.getElementById('sellQuantity').addEventListener('input', function() {
+            const price = 178.50; // Mock price
+            const quantity = this.value || 0;
+            document.getElementById('estimatedSellProceeds').textContent = BTStock.formatCurrency(price * quantity);
+        });
+    </script>
+</body>
+</html>

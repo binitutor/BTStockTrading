@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BTStockTrade - Portfolio Overview">
+    <title>Portfolio - BTStockTrade</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BTStockTrade</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trading.html">Trade</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market.html">Market</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="banking.html">Banking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="education.html">Learn</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="navbar-text text-white ms-2">👤 John Doe</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Stock Ticker -->
+    <div class="ticker-container">
+        <div class="ticker-wrap"></div>
+    </div>
+
+    <!-- Portfolio Content -->
+    <div class="container mt-4 mb-5">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2>Portfolio Overview</h2>
+                <p class="text-muted-custom">Comprehensive view of your investment holdings</p>
+            </div>
+        </div>
+
+        <!-- Portfolio Summary -->
+        <div class="row mb-4">
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Total Value</p>
+                    <h3>$124,567.89</h3>
+                    <small class="price-up">+$2,345.67 (1.92%)</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Total Cost Basis</p>
+                    <h3>$118,230.50</h3>
+                    <small class="text-muted-custom">Original investment</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Total Gain/Loss</p>
+                    <h3 class="price-up">+$6,337.39</h3>
+                    <small class="price-up">+5.36%</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card">
+                    <p class="mb-2">Cash Balance</p>
+                    <h3>$45,230.50</h3>
+                    <small class="text-muted-custom">Available to invest</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row mb-4">
+            <div class="col-md-8 mb-4">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Portfolio Performance</h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-success-custom">1D</button>
+                            <button type="button" class="btn btn-success-custom">1W</button>
+                            <button type="button" class="btn btn-success-custom active">1M</button>
+                            <button type="button" class="btn btn-success-custom">3M</button>
+                            <button type="button" class="btn btn-success-custom">1Y</button>
+                            <button type="button" class="btn btn-success-custom">ALL</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="portfolioPerformanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Asset Allocation</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="assetAllocationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Holdings Table -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Your Holdings</h5>
+                        <button class="btn btn-success-custom btn-sm" onclick="exportPortfolio()">Export to CSV</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="holdingsTable" class="table table-hover" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th>Symbol</th>
+                                        <th>Company</th>
+                                        <th>Shares</th>
+                                        <th>Avg Cost</th>
+                                        <th>Current Price</th>
+                                        <th>Market Value</th>
+                                        <th>Cost Basis</th>
+                                        <th>Gain/Loss</th>
+                                        <th>% Return</th>
+                                        <th>Weight</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>AAPL</strong></td>
+                                        <td>Apple Inc.</td>
+                                        <td>50</td>
+                                        <td>$165.20</td>
+                                        <td>$178.50</td>
+                                        <td>$8,925.00</td>
+                                        <td>$8,260.00</td>
+                                        <td class="price-up">+$665.00</td>
+                                        <td class="price-up">+8.05%</td>
+                                        <td>7.2%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('AAPL')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>MSFT</strong></td>
+                                        <td>Microsoft Corp.</td>
+                                        <td>25</td>
+                                        <td>$385.60</td>
+                                        <td>$412.80</td>
+                                        <td>$10,320.00</td>
+                                        <td>$9,640.00</td>
+                                        <td class="price-up">+$680.00</td>
+                                        <td class="price-up">+7.05%</td>
+                                        <td>8.3%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('MSFT')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>TSLA</strong></td>
+                                        <td>Tesla Inc.</td>
+                                        <td>30</td>
+                                        <td>$248.90</td>
+                                        <td>$235.60</td>
+                                        <td>$7,068.00</td>
+                                        <td>$7,467.00</td>
+                                        <td class="price-down">-$399.00</td>
+                                        <td class="price-down">-5.34%</td>
+                                        <td>5.7%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('TSLA')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>NVDA</strong></td>
+                                        <td>NVIDIA Corp.</td>
+                                        <td>15</td>
+                                        <td>$690.50</td>
+                                        <td>$725.40</td>
+                                        <td>$10,881.00</td>
+                                        <td>$10,357.50</td>
+                                        <td class="price-up">+$523.50</td>
+                                        <td class="price-up">+5.05%</td>
+                                        <td>8.7%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('NVDA')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>GOOGL</strong></td>
+                                        <td>Alphabet Inc.</td>
+                                        <td>40</td>
+                                        <td>$138.25</td>
+                                        <td>$142.30</td>
+                                        <td>$5,692.00</td>
+                                        <td>$5,530.00</td>
+                                        <td class="price-up">+$162.00</td>
+                                        <td class="price-up">+2.93%</td>
+                                        <td>4.6%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('GOOGL')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>META</strong></td>
+                                        <td>Meta Platforms</td>
+                                        <td>20</td>
+                                        <td>$445.80</td>
+                                        <td>$485.30</td>
+                                        <td>$9,706.00</td>
+                                        <td>$8,916.00</td>
+                                        <td class="price-up">+$790.00</td>
+                                        <td class="price-up">+8.86%</td>
+                                        <td>7.8%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('META')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>AMZN</strong></td>
+                                        <td>Amazon.com Inc.</td>
+                                        <td>35</td>
+                                        <td>$175.30</td>
+                                        <td>$178.20</td>
+                                        <td>$6,237.00</td>
+                                        <td>$6,135.50</td>
+                                        <td class="price-up">+$101.50</td>
+                                        <td class="price-up">+1.65%</td>
+                                        <td>5.0%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('AMZN')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>NFLX</strong></td>
+                                        <td>Netflix Inc.</td>
+                                        <td>12</td>
+                                        <td>$582.40</td>
+                                        <td>$618.90</td>
+                                        <td>$7,426.80</td>
+                                        <td>$6,988.80</td>
+                                        <td class="price-up">+$438.00</td>
+                                        <td class="price-up">+6.27%</td>
+                                        <td>6.0%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('NFLX')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>JPM</strong></td>
+                                        <td>JPMorgan Chase</td>
+                                        <td>45</td>
+                                        <td>$178.90</td>
+                                        <td>$185.25</td>
+                                        <td>$8,336.25</td>
+                                        <td>$8,050.50</td>
+                                        <td class="price-up">+$285.75</td>
+                                        <td class="price-up">+3.55%</td>
+                                        <td>6.7%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('JPM')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>V</strong></td>
+                                        <td>Visa Inc.</td>
+                                        <td>28</td>
+                                        <td>$265.50</td>
+                                        <td>$278.40</td>
+                                        <td>$7,795.20</td>
+                                        <td>$7,434.00</td>
+                                        <td class="price-up">+$361.20</td>
+                                        <td class="price-up">+4.86%</td>
+                                        <td>6.3%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('V')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>JNJ</strong></td>
+                                        <td>Johnson & Johnson</td>
+                                        <td>52</td>
+                                        <td>$158.20</td>
+                                        <td>$156.80</td>
+                                        <td>$8,153.60</td>
+                                        <td>$8,226.40</td>
+                                        <td class="price-down">-$72.80</td>
+                                        <td class="price-down">-0.89%</td>
+                                        <td>6.5%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('JNJ')">Sell</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>UNH</strong></td>
+                                        <td>UnitedHealth Group</td>
+                                        <td>18</td>
+                                        <td>$498.30</td>
+                                        <td>$524.60</td>
+                                        <td>$9,442.80</td>
+                                        <td>$8,969.40</td>
+                                        <td class="price-up">+$473.40</td>
+                                        <td class="price-up">+5.28%</td>
+                                        <td>7.6%</td>
+                                        <td>
+                                            <button class="btn btn-danger-custom btn-sm" onclick="sellStock('UNH')">Sell</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Performance Metrics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <small class="text-muted-custom">Total Return</small>
+                                <h5 class="price-up">+5.36%</h5>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <small class="text-muted-custom">Annual Return</small>
+                                <h5 class="price-up">+12.4%</h5>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <small class="text-muted-custom">Best Performer</small>
+                                <h5>META +8.86%</h5>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <small class="text-muted-custom">Worst Performer</small>
+                                <h5>TSLA -5.34%</h5>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <small class="text-muted-custom">Dividend Income</small>
+                                <h5>$1,245.80</h5>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <small class="text-muted-custom">Realized P&L</small>
+                                <h5 class="price-up">+$2,890.45</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Sector Breakdown</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="sectorChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>BTStockTrade</h5>
+                    <p class="text-muted-custom">Professional stock trading platform with advanced tools and real-time market data.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="trading.html">Trade</a></li>
+                        <li><a href="market.html">Market</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="banking.html">Banking</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3" style="border-color: var(--border-color);">
+            <div class="text-center text-muted-custom">
+                <p>&copy; 2026 BTStockTrade. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery (required for DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    
+    <!-- Portfolio Specific JS -->
+    <script>
+        // Initialize DataTable
+        $(document).ready(function() {
+            $('#holdingsTable').DataTable({
+                pageLength: 25,
+                order: [[5, 'desc']], // Sort by market value
+                language: {
+                    search: "Search holdings:",
+                    lengthMenu: "Show _MENU_ holdings per page"
+                }
+            });
+        });
+
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Portfolio Performance Chart
+            BTStock.createLineChart('portfolioPerformanceChart', 'Portfolio Value', '#5CB07D');
+            
+            // Asset Allocation Chart
+            BTStock.createPieChart('assetAllocationChart', 
+                ['AAPL', 'MSFT', 'NVDA', 'META', 'JPM', 'Others'],
+                [7.2, 8.3, 8.7, 7.8, 6.7, 61.3]
+            );
+
+            // Sector Chart
+            BTStock.createPieChart('sectorChart',
+                ['Technology', 'Finance', 'Healthcare', 'Consumer', 'Media'],
+                [42, 26, 14, 10, 8]
+            );
+        });
+
+        // Sell Stock Function
+        function sellStock(symbol) {
+            Swal.fire({
+                title: 'Sell Stock',
+                html: `
+                    <div class="text-start">
+                        <div class="mb-3">
+                            <label class="form-label">Symbol</label>
+                            <input type="text" class="form-control" value="${symbol}" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Order Type</label>
+                            <select class="form-select" id="sellOrderType">
+                                <option value="market">Market Order</option>
+                                <option value="limit">Limit Order</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" class="form-control" id="sellQuantity" value="1" min="1">
+                        </div>
+                    </div>
+                `,
+                background: '#42445B',
+                color: '#FFFFFF',
+                showCancelButton: true,
+                confirmButtonColor: '#C45A53',
+                cancelButtonColor: '#717178',
+                confirmButtonText: 'Sell',
+                preConfirm: () => {
+                    const quantity = document.getElementById('sellQuantity').value;
+                    if (!quantity || quantity < 1) {
+                        Swal.showValidationMessage('Please enter a valid quantity');
+                        return false;
+                    }
+                    return { symbol, quantity };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    BTStock.showSuccessAlert(`Sell order for ${result.value.quantity} shares of ${result.value.symbol} placed successfully!`);
+                }
+            });
+        }
+
+        // Export Portfolio Function
+        function exportPortfolio() {
+            BTStock.showSuccessAlert('Portfolio exported to CSV successfully!');
+        }
+    </script>
+</body>
+</html>
